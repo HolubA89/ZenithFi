@@ -20,7 +20,8 @@ export const EnvironmentProvider: React.FC<{ children: ReactNode }> = ({ childre
 
     const [isMockMode, setIsMockMode] = useState<boolean>(() => {
         const saved = localStorage.getItem('zenithfi_mock_mode');
-        return saved ? saved === 'true' : true; // Default to true for showcase
+        // Default OFF — dashboard shows real connected-wallet numbers
+        return saved ? saved === 'true' : false;
     });
 
     useEffect(() => {
